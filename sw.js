@@ -1,5 +1,5 @@
 // Offline cache. Raise VERSION whenever any app file changes.
-const VERSION = 'budget-v1';
+const VERSION = 'budget-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/app.js', 'js/model.js', 'js/store.js', 'js/excel.js',
   'vendor/exceljs.min.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 

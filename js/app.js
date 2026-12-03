@@ -16,6 +16,16 @@ const money = n => new Intl.NumberFormat(state.currency === 'CAD' ? 'en-CA' : 'e
 const symbol = () => (state.currency === 'CAD' ? '$' : '₹');
 const name = c => c || 'No category';
 
+// Emoji and tint for each category; unknown (user-added) ones get their first letter.
+const ICONS = { Groceries: '🛒', Utilities: '💡', 'House Rent': '🏠', 'Domestic Help': '🧹', Fuel: '⛽', Education: '🎓', Medical: '🩺',
+  Insurance: '🛡️', 'EMI/Loan': '🏦', SIP: '📈', Shopping: '🛍️', 'Repairs & Maintenance': '🔧', Entertainment: '🎬', 'Dining Out': '🍽️',
+  Travel: '🚌', 'Personal Care': '💇', 'Family/Social': '🎁', Taxes: '🧾', Other: '📦' };
+function badge(category) {
+  const n = name(category);
+  const hue = [...n].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) % 360, 7);
+  return `<span class="badge" style="--h:${hue}" aria-hidden="true">${ICONS[n] || (/^food/i.test(n) && '🍛') || esc([...n][0].toUpperCase())}</span>`;
+}
+
 async function commit() {
   render();
   try { await save(state); } catch { toast('Could not save. Check the phone storage.'); }
@@ -34,7 +44,7 @@ function toast(message, undo) {
 /* ---------- screens ---------- */
 function entryRow(e) {
   return `<button class="row" data-act="edit" data-id="${esc(e.id)}">
-    <span class="grow"><b>${esc(e.desc || name(e.category))}</b><small>${esc([name(e.category), e.mode].filter(Boolean).join(' · '))}</small></span>
+    ${badge(e.category)}<span class="grow"><b>${esc(e.desc || name(e.category))}</b><small>${esc([name(e.category), e.mode].filter(Boolean).join(' · '))}</small></span>
     <b class="num">${money(e.amount)}</b></button>`;
 }
 const bar = (value, max, over) => `<div class="bar${over ? ' over' : ''}"><i style="width:${max ? Math.min(100, value / max * 100) : 0}%"></i></div>`;
@@ -69,7 +79,7 @@ function home() {
     </div>`).join('')}</section>` : ''}
   ${backupOld ? '<section class="card warn"><b>Time for a backup</b><p>Your data is only on this phone.</p><button class="btn" data-act="backup">Save backup file</button></section>' : ''}
   <section class="card"><h2>Spending by category</h2>
-    ${cats.length ? cats.map(([c, v]) => `<button class="catline" data-act="showCat" data-id="${esc(c)}"><span>${esc(name(c))}</span><b class="num">${money(v)}</b>${bar(v, cats[0][1])}</button>`).join('') : '<p class="muted">No expenses yet. Tap + to add one.</p>'}
+    ${cats.length ? cats.map(([c, v]) => `<button class="catline" data-act="showCat" data-id="${esc(c)}">${badge(c)}<span>${esc(name(c))}</span><b class="num">${money(v)}</b>${bar(v, cats[0][1])}</button>`).join('') : '<p class="muted">No expenses yet. Tap + to add one.</p>'}
   </section>
   <section class="card"><h2>Last 6 months</h2>
     <div class="trend">${trend.map(t => `<div title="${M.monthLabel(t.k)}: income ${money(t.income)}, spent ${money(t.spent)}">
@@ -109,7 +119,7 @@ function budgets() {
     <p class="muted">${planned ? `Total budget ${money(planned)} per month.` : 'Tap a category to set its monthly budget.'}</p>
     ${cats.map(c => {
       const b = state.budgets[c] || 0, a = totals[c] || 0;
-      return `<button class="catline" data-act="budget" data-id="${esc(c)}"><span>${esc(c)}</span>
+      return `<button class="catline" data-act="budget" data-id="${esc(c)}">${badge(c)}<span>${esc(c)}</span>
         <b class="num">${money(a)}${b ? ` <small>of ${money(b)}</small>` : ''}</b>${b ? bar(a, b, a > b) : ''}
         ${b && a > b ? `<small class="bad">Over by ${money(a - b)}</small>` : ''}</button>`;
     }).join('')}</section>`;
@@ -121,7 +131,7 @@ function more() {
     ${state.sips.map(s => `<button class="row" data-act="sip" data-id="${esc(s.id)}"><span class="grow"><b>${esc(s.name)}</b><small>${money(s.monthly * 12)} a year</small></span><b class="num">${money(s.monthly)}</b></button>`).join('')}
     <button class="ghost" data-act="sip">+ Add SIP</button></section>
   <section class="card"><h2>Savings goals</h2>
-    ${state.goals.map(g => `<button class="catline" data-act="goal" data-id="${esc(g.id)}"><span>${esc(g.name)}</span><b class="num">${money(M.goalCurrent(g))} <small>of ${money(g.target)}</small></b>${bar(M.goalCurrent(g), g.target)}</button>`).join('')}
+    ${state.goals.map(g => `<button class="catline plainline" data-act="goal" data-id="${esc(g.id)}"><span>${esc(g.name)}</span><b class="num">${money(M.goalCurrent(g))} <small>of ${money(g.target)}</small></b>${bar(M.goalCurrent(g), g.target)}</button>`).join('')}
     <button class="ghost" data-act="goal">+ Add goal</button></section>
   <section class="card"><h2>Monthly repeats</h2>
     ${state.repeats.length ? state.repeats.map(r => `<button class="row" data-act="repeat" data-id="${esc(r.id)}"><span class="grow"><b>${esc(r.desc || name(r.category))}</b><small>Day ${r.day} · ${esc(name(r.category))}</small></span><b class="num">${money(r.amount)}</b></button>`).join('') : '<p class="muted">Turn on “Repeats every month” while adding or editing an expense.</p>'}</section>

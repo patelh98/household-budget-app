@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#4f46e5">
   <meta name="apple-mobile-web-app-title" content="Budget">
   <title>Household Budget</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,17 +13,17 @@
 </head>
 <body>
   <header class="top">
-    <button data-act="prev" aria-label="Previous month">‹</button>
+    <button data-act="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1 id="month">Household Budget</h1>
-    <button data-act="next" aria-label="Next month">›</button>
+    <button data-act="next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </header>
   <main id="view"></main>
   <nav>
-    <button data-act="tab" data-id="home"><span aria-hidden="true">⌂</span>Home</button>
-    <button data-act="tab" data-id="list"><span aria-hidden="true">☰</span>Expenses</button>
-    <button data-act="add" class="fab" aria-label="Add expense">+</button>
-    <button data-act="tab" data-id="budgets"><span aria-hidden="true">◔</span>Budgets</button>
-    <button data-act="tab" data-id="more"><span aria-hidden="true">⋯</span>More</button>
+    <button data-act="tab" data-id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button data-act="tab" data-id="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Expenses</button>
+    <button data-act="add" class="fab" aria-label="Add expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button data-act="tab" data-id="budgets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Budgets</button>
+    <button data-act="tab" data-id="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button>
   </nav>
   <dialog id="sheet"></dialog>
   <div id="toast" role="status" hidden></div>
